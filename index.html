@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verne – Official Site</title>
+
+  <!-- Primary SEO meta tags -->
+  <meta name="description" content="Official website of Verne. Get in touch with us for inquiries, support, and more.">
+  <meta name="keywords" content="Verne, verne.us, contact, info">
+  <meta name="author" content="Verne">
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow">
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://verne.us/">
+  <meta property="og:title" content="Verne – Official Site">
+  <meta property="og:description" content="Official website of Verne. Get in touch with us for inquiries, support, and more.">
+  <meta property="og:site_name" content="Verne">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Verne – Official Site">
+  <meta name="twitter:description" content="Official website of Verne. Get in touch with us for inquiries, support, and more.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://verne.us/">
+
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --text: #e7ecf3;
+      --muted: #8b9bb4;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --border: #2d3a4f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 1.5rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    main {
+      flex: 1;
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 3rem 1.25rem;
+      width: 100%;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .contact-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .email-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin: 1rem 0;
+      letter-spacing: 0.02em;
+      user-select: none;
+    }
+
+    .email-display .at,
+    .email-display .dot {
+      color: var(--muted);
+      padding: 0 0.15em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 8px;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .captcha-panel {
+      display: none;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .captcha-panel.visible {
+      display: block;
+    }
+
+    .captcha-question {
+      margin-bottom: 0.75rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .captcha-question strong {
+      color: var(--text);
+      font-size: 1.1rem;
+    }
+
+    .captcha-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .captcha-row input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.85rem;
+      color: var(--text);
+      font-size: 1rem;
+      width: 6rem;
+      outline: none;
+    }
+
+    .captcha-row input:focus {
+      border-color: var(--accent);
+    }
+
+    .status {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      min-height: 1.4em;
+    }
+
+    .status.error {
+      color: #f87171;
+    }
+
+    .status.success {
+      color: #4ade80;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Verne</h1>
+  </header>
+
+  <main>
+    <h2>Welcome</h2>
+    <p>
+      This is the official site for Verne. We are currently building something useful.
+      In the meantime, feel free to reach out.
+    </p>
+
+    <div class="contact-box">
+      <h3>Contact</h3>
+      <p style="margin-bottom: 0.5rem;">Email us at:</p>
+
+      <!-- Email is intentionally split and not present as a plain mailto: or complete address in the HTML source.
+           Bots that only scrape static HTML will not find a usable address. -->
+      <div class="email-display" id="email-display" aria-label="Email address (protected)">
+        <span id="local-part">info</span><span class="at">[at]</span><span id="domain-part">verne</span><span class="dot">[dot]</span><span id="tld-part">us</span>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="reveal-btn">
+          Reveal &amp; open email
+        </button>
+        <button type="button" class="btn-secondary" id="copy-btn" style="display:none;">
+          Copy address
+        </button>
+      </div>
+
+      <!-- Simple math CAPTCHA – no external services required -->
+      <div class="captcha-panel" id="captcha-panel">
+        <p class="captcha-question">
+          Quick check: what is <strong id="captcha-a">?</strong> + <strong id="captcha-b">?</strong>?
+        </p>
+        <div class="captcha-row">
+          <input type="number" id="captcha-answer" placeholder="Answer" inputmode="numeric" autocomplete="off">
+          <button type="button" class="btn-primary" id="captcha-submit">Confirm</button>
+        </div>
+        <p class="status" id="status"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Verne. All rights reserved.
+  </footer>
+
+  <script>
+    (function () {
+      // Parts of the address – never written as a complete string in the source
+      const local = String.fromCharCode(105, 110, 102, 111);          // "info"
+      const domain = String.fromCharCode(118, 101, 114, 110, 101);    // "verne"
+      const tld = String.fromCharCode(117, 115);                      // "us"
+      const at = String.fromCharCode(64);                             // "@"
+      const dot = String.fromCharCode(46);                            // "."
+
+      let unlocked = false;
+      let expectedAnswer = null;
+
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const revealBtn = document.getElementById("reveal-btn");
+      const copyBtn = document.getElementById("copy-btn");
+      const captchaPanel = document.getElementById("captcha-panel");
+      const captchaA = document.getElementById("captcha-a");
+      const captchaB = document.getElementById("captcha-b");
+      const captchaAnswer = document.getElementById("captcha-answer");
+      const captchaSubmit = document.getElementById("captcha-submit");
+      const statusEl = document.getElementById("status");
+      const emailDisplay = document.getElementById("email-display");
+
+      function buildAddress() {
+        return local + at + domain + dot + tld;
+      }
+
+      function showChallenge() {
+        // Simple addition of two small random numbers
+        const a = Math.floor(Math.random() * 8) + 2; // 2–9
+        const b = Math.floor(Math.random() * 8) + 2;
+        expectedAnswer = a + b;
+        captchaA.textContent = a;
+        captchaB.textContent = b;
+        captchaAnswer.value = "";
+        statusEl.textContent = "";
+        statusEl.className = "status";
+        captchaPanel.classList.add("visible");
+        captchaAnswer.focus();
+      }
+
+      function unlock() {
+        unlocked = true;
+        const address = buildAddress();
+
+        // Replace the obfuscated display with the real address
+        emailDisplay.textContent = address;
+        emailDisplay.style.userSelect = "text";
+
+        // Open the user's mail client
+        window.location.href = "mailto:" + address;
+
+        // Show copy button and hide the reveal flow
+        copyBtn.style.display = "inline-block";
+        captchaPanel.classList.remove("visible");
+        revealBtn.textContent = "Email opened";
+        revealBtn.disabled = true;
+        statusEl.textContent = "Email client should open shortly.";
+        statusEl.className = "status success";
+      }
+
+      revealBtn.addEventListener("click", function () {
+        if (unlocked) return;
+        showChallenge();
+      });
+
+      captchaSubmit.addEventListener("click", function () {
+        const val = parseInt(captchaAnswer.value, 10);
+        if (isNaN(val) || val !== expectedAnswer) {
+          statusEl.textContent = "Incorrect. Please try again.";
+          statusEl.className = "status error";
+          // Generate a new challenge so bots can't brute-force easily
+          showChallenge();
+          return;
+        }
+        unlock();
+      });
+
+      captchaAnswer.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          captchaSubmit.click();
+        }
+      });
+
+      copyBtn.addEventListener("click", function () {
+        const address = buildAddress();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(address).then(function () {
+            statusEl.textContent = "Address copied to clipboard.";
+            statusEl.className = "status success";
+          }).catch(function () {
+            fallbackCopy(address);
+          });
+        } else {
+          fallbackCopy(address);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "absolute";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          statusEl.textContent = "Address copied to clipboard.";
+          statusEl.className = "status success";
+        } catch (err) {
+          statusEl.textContent = "Could not copy automatically. Please select the address above.";
+          statusEl.className = "status error";
+        }
+        document.body.removeChild(ta);
+      }
+    })();
+  </script>
+</body>
+</html>
