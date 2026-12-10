@@ -220,6 +220,76 @@
       color: #4ade80;
     }
 
+
+
+    .technology-section {
+      width: 100%;
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 0 1.25rem 2.5rem;
+      text-align: center;
+    }
+
+    .technology-image {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      margin: 0 auto 1.75rem;
+      border-radius: 12px;
+    }
+
+    .technology-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem 2rem;
+    }
+
+    .technology-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 64px;
+      min-height: 54px;
+      opacity: 0.9;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .technology-logo:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .technology-logo img {
+      display: block;
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .technology-logo[aria-label="Python"] img,
+    .technology-logo[aria-label="Node.js"] img {
+      width: 46px;
+      height: 46px;
+    }
+
+    @media (max-width: 480px) {
+      .technology-section {
+        padding-bottom: 2rem;
+      }
+
+      .technology-logos {
+        gap: 1rem 1.25rem;
+      }
+
+      .technology-logo img {
+        width: 36px;
+        height: 36px;
+      }
+    }
+
     footer {
       text-align: center;
       padding: 1.5rem;
@@ -287,6 +357,29 @@
       </div>
     </div>
   </main>
+
+  <section class="technology-section" aria-label="Technologies and AI platforms">
+    <!-- Keep LLM.jpeg in the same directory as this HTML file. -->
+    <img class="technology-image" src="LLM.jpeg" alt="Large language models illustration" loading="lazy">
+
+    <div class="technology-logos" aria-label="Platforms and technologies">
+      <span class="technology-logo" aria-label="Claude" title="Claude">
+        <img src="https://cdn.simpleicons.org/claude/D97757" alt="Claude" loading="lazy">
+      </span>
+      <span class="technology-logo" aria-label="Gemini" title="Gemini">
+        <img src="https://cdn.simpleicons.org/googlegemini/8E75B2" alt="Gemini" loading="lazy">
+      </span>
+      <span class="technology-logo" aria-label="ChatGPT" title="ChatGPT">
+        <img src="https://cdn.simpleicons.org/openai/E7ECF3" alt="ChatGPT" loading="lazy">
+      </span>
+      <span class="technology-logo" aria-label="Python" title="Python">
+        <img src="https://cdn.simpleicons.org/python/3776AB" alt="Python" loading="lazy">
+      </span>
+      <span class="technology-logo" aria-label="Node.js" title="Node.js">
+        <img src="https://cdn.simpleicons.org/nodedotjs/5FA04E" alt="Node.js" loading="lazy">
+      </span>
+    </div>
+  </section>
 
   <footer>
     &copy; <span id="year"></span> Pragmatic Ruby, LLC. All rights reserved.
